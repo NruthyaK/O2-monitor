@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>O2Monitor</title>
+    <meta name="description" content="O2Moniter Generated Project" />
+    <meta name="author" content="O2Moniter" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    <meta property="og:title" content="O2Moniter App" />
+    <meta property="og:description" content="O2Moniter Generated Project" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://O2Moniter.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@O2Moniter" />
+    <meta name="twitter:image" content="https://O2Moniter.dev/opengraph-image-p98pqg.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAOwo6AvQy-9ysv206aLMixqt1RgNUUJf4",
+    authDomain: "o2monitor-2c72f.firebaseapp.com",
+    projectId: "o2monitor-2c72f",
+    storageBucket: "o2monitor-2c72f.firebasestorage.app",
+    messagingSenderId: "53371802942",
+    appId: "1:53371802942:web:0999660dd6e89fe160086f",
+    measurementId: "G-DL5K39G44N"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+  </body>
+</html>

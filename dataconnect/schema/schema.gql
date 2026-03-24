@@ -1,0 +1,52 @@
+type User @table {
+  displayName: String!
+  email: String!
+  role: String!
+  facility: Facility
+}
+
+type Facility @table {
+  name: String!
+  address: String!
+  contactPerson: String
+  contactEmail: String
+  contactPhone: String
+}
+
+type Cylinder @table {
+  serialNumber: String!
+  capacityLitres: Float!
+  currentStatus: String!
+  lastFillDate: Date!
+  nextMaintenanceDate: Date!
+  location: String
+  currentPressurePsi: Int
+  assignedToPatientId: UUID
+  facility: Facility
+}
+
+type Reading @table {
+  timestamp: Timestamp!
+  oxygenLevelPercentage: Float!
+  pressurePsi: Int
+  notes: String
+  cylinder: Cylinder
+}
+
+type MaintenanceLog @table {
+  maintenanceDate: Date!
+  description: String!
+  performedBy: String!
+  cost: Float
+  nextScheduledMaintenanceDate: Date
+  cylinder: Cylinder
+}
+
+type Assignment @table {
+  assignedDate: Date!
+  status: String!
+  returnedDate: Date
+  assignedToDepartment: String
+  cylinder: Cylinder
+  user: User
+}

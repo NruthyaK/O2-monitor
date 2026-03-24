@@ -1,0 +1,42 @@
+query ListAllProducts @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  products {
+    id
+    name
+    price
+    category
+    description
+  }
+}
+
+query GetMyProfile @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  users(where: {id: {eq_expr: "auth.uid"}}) {
+    id
+    username
+    email
+    createdAt
+  }
+}
+
+mutation CreateReview($productId: ID!, $rating: Int!, $comment: String) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  review_insert(data: {
+    productId: $productId,
+    userId_expr: "auth.uid",
+    rating: $rating,
+    comment: $comment,
+    createdAt_expr: "request.time"
+  })
+}
+
+query ListMyOrders @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  orders(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    orderDate
+    totalAmount
+    status
+    products {
+      id
+      name
+      price
+    }
+  }
+}

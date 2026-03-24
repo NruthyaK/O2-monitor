@@ -1,0 +1,102 @@
+mutation SeedDatabase @transaction @auth(level: USER, insecureReason: "This operation is for seeding data and should only be run by administrators or during development.") {
+  facility_insertMany(data: [
+    {
+      id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      name: "Main Hospital",
+      address: "123 Health Ave, Anytown, USA",
+      contactPerson: "Dr. Smith",
+      contactEmail: "smith@hospital.com",
+      contactPhone: "555-111-2222"
+    },
+    {
+      id: "b1cde000-0d1c-4fe9-cc7e-7cc0ce491b22",
+      name: "Emergency Clinic",
+      address: "456 Urgent Dr, Anytown, USA",
+      contactPerson: "Nurse Johnson",
+      contactEmail: "johnson@clinic.com",
+      contactPhone: "555-333-4444"
+    }
+  ])
+  user_insertMany(data: [
+    {
+      id: "c2def111-1e2d-5ff0-dd8f-8dd1df502c33",
+      displayName: "John Doe",
+      email: "john.doe@hospital.com",
+      role: "Admin",
+      facility: {id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"}
+    },
+    {
+      id: "d3efg222-2f3e-6gg1-ee90-9ee2eg613d44",
+      displayName: "Jane Smith",
+      email: "jane.smith@clinic.com",
+      role: "Staff",
+      facility: {id: "b1cde000-0d1c-4fe9-cc7e-7cc0ce491b22"}
+    }
+  ])
+  cylinder_insertMany(data: [
+    {
+      id: "e4fgh333-3g4f-7hh2-ff01-0ff3fh724e55",
+      serialNumber: "CYL-001",
+      capacityLitres: 10.5,
+      currentStatus: "Full",
+      lastFillDate: "2023-10-26",
+      nextMaintenanceDate: "2024-10-26",
+      location: "Storage Room A",
+      currentPressurePsi: 2000,
+      assignedToPatientId: null,
+      facility: {id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"}
+    },
+    {
+      id: "f5ghi444-4h5g-8ii3-gg12-1gg4gi835f66",
+      serialNumber: "CYL-002",
+      capacityLitres: 5.0,
+      currentStatus: "In Use",
+      lastFillDate: "2023-10-20",
+      nextMaintenanceDate: "2024-04-20",
+      location: "Ward B, Bed 12",
+      currentPressurePsi: 800,
+      assignedToPatientId: "00000000-0000-0000-0000-000000000001",
+      facility: {id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"}
+    }
+  ])
+  maintenanceLog_insertMany(data: [
+    {
+      id: "g6hij555-5i6h-9jj4-hh23-2hh5hj946g77",
+      maintenanceDate: "2023-09-15",
+      description: "Annual inspection and valve replacement.",
+      performedBy: "Tech A",
+      cost: 150.75,
+      nextScheduledMaintenanceDate: "2024-09-15",
+      cylinder: {id: "e4fgh333-3g4f-7hh2-ff01-0ff3fh724e55"}
+    }
+  ])
+  reading_insertMany(data: [
+    {
+      id: "h7ijk666-6j7i-0kk5-ii34-3ii6ik057h88",
+      timestamp: "2023-10-26T10:00:00Z",
+      oxygenLevelPercentage: 99.9,
+      pressurePsi: 2000,
+      notes: "Initial reading after refill.",
+      cylinder: {id: "e4fgh333-3g4f-7hh2-ff01-0ff3fh724e55"}
+    },
+    {
+      id: "i8jkl777-7k8j-1ll6-jj45-4jj7jl168i99",
+      timestamp: "2023-10-26T11:30:00Z",
+      oxygenLevelPercentage: 98.5,
+      pressurePsi: 850,
+      notes: "Reading during patient use.",
+      cylinder: {id: "f5ghi444-4h5g-8ii3-gg12-1gg4gi835f66"}
+    }
+  ])
+  assignment_insertMany(data: [
+    {
+      id: "j9klm888-8l9k-2mm7-kk56-5kk8lm279j00",
+      assignedDate: "2023-10-26",
+      status: "Assigned",
+      returnedDate: null,
+      assignedToDepartment: "Emergency",
+      cylinder: {id: "f5ghi444-4h5g-8ii3-gg12-1gg4gi835f66"},
+      user: {id: "d3efg222-2f3e-6gg1-ee90-9ee2eg613d44"}
+    }
+  ])
+}
